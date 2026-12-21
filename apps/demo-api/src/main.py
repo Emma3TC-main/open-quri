@@ -120,7 +120,7 @@ def create_app(
         ensure_index_embedding_model(_index_conn, embedder.model)
         # ツール名・説明は matsuolab/quri の検索ツール（keyword_search_tool / material_search_tool）と同一にする
         keyword_factory = build_retrieval_tool_factory(
-            SqliteKeywordRetriever(_index_conn),
+            SqliteKeywordRetriever(_index_conn, top_k=3),
             tool_name="keyword_search",
             description=(
                 "Search course materials by keyword using ILIKE matching.\n\n"
